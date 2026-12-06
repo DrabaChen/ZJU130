@@ -783,7 +783,7 @@ def provisional_notes(rules: dict) -> list[str]:
     if not rules.get("rollcall_group_confirmed", False):
         group_name = group_by_id(rules)[rules["rollcall_group"]]["name"]
         notes.append(f"点名积分暂计入{group_name}。企划没有写明点名属于哪一组。")
-    if rules.get("mode_fold"):
+    if rules.get("mode_fold") and not rules.get("mode_fold_confirmed", False):
         folds = [f"{src} 合并为 {dst}" for src, dst in rules["mode_fold"].items() if src != dst]
         if folds:
             notes.append("模式暂按下列方式合并后计分：" + "，".join(folds) + "。")
@@ -1021,6 +1021,43 @@ def self_check() -> int:
     ]
     score_all(synthetic, rules)
     assert_true(synthetic[2].scored and not synthetic[0].scored and not synthetic[1].scored, "时间外记录和中继不应占掉后续有效积分")
+    unused = [
+        rows_from_mapping(
+            {
+                "hunter": "ZJU130T",
+                "activator": "ZJU130A",
+                "qso_date": "2027-03-03",
+                "time_on": "100000",
+                "band": "60m",
+                "mode": "SSB",
+                "campus": "ZG",
+                "kind": "qso",
+            },
+            "synthetic",
+            4,
+            rules,
+        ),
+        rows_from_mapping(
+            {
+                "hunter": "ZJU130T",
+                "activator": "ZJU130A",
+                "qso_date": "2027-03-03",
+                "time_on": "110000",
+                "band": "70cm",
+                "mode": "FM",
+                "campus": "ZG",
+                "kind": "qso",
+            },
+            "synthetic",
+            5,
+            rules,
+        ),
+    ]
+    score_all(unused, rules)
+    assert_true((not unused[0].scored) and (not unused[0].blocks_publish), "60 米不应计分")
+    assert_true((not unused[1].scored) and (not unused[1].blocks_publish), "70 厘米不应计分")
+    rollcall = next(qso for qso in included if qso.kind == "rollcall" and qso.scored)
+    assert_true("尚未最终确认" not in rollcall.score_note, "点名组别已经确认，不应再提示待确认")
     print("自检通过。")
     return 0
 

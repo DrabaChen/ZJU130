@@ -36,8 +36,8 @@
     {
       "id": "hf",
       "name": "短波组",
-      "description": "50 MHz 段与短波各业余频段，主要面向其他地区爱好者。",
-      "bands": ["160m", "80m", "60m", "40m", "20m", "15m", "10m", "6m"],
+      "description": "50 MHz 段与短波业余频段，不含 60 米。主要面向其他地区爱好者。",
+      "bands": ["160m", "80m", "40m", "20m", "15m", "10m", "6m"],
       "awards": [
         {"id": "bronze", "name": "铜奖", "points": 3},
         {"id": "silver", "name": "银奖", "points": 7},
@@ -48,7 +48,9 @@
   "excluded_bands": {
     "12m": "WARC 频段，本次活动不计分",
     "17m": "WARC 频段，本次活动不计分",
-    "30m": "WARC 频段，本次活动不计分"
+    "30m": "WARC 频段，本次活动不计分",
+    "60m": "本次活动不使用该波段，不计分",
+    "70cm": "本次活动不使用该波段，不计分"
   },
   "band_from_freq_mhz": [
     {"band": "160m", "min": 1.8, "max": 2.0},
@@ -71,15 +73,14 @@
     "SSB": "SSB"
   },
   "rollcall_group": "vhf2m",
-  "rollcall_group_confirmed": false,
+  "rollcall_group_confirmed": true,
+  "mode_fold_confirmed": true,
   "date_window_enforced": true,
   "activators": {
     "enforce": false,
     "calls": []
   },
   "provisional_notes": [
-    "呼号按完整字符串区分：BH4ABC 与 BH4ABC/P 视为不同呼号，不同等级呼号也不自动合并。",
-    "60 米暂列入短波组。70 厘米及其他未列入组别的波段会保留记录，但不计分。",
     "FM、CW、SSB 以外的模式（例如 FT8）若出现在日志中，暂按该模式单独计分。"
   ]
 }
