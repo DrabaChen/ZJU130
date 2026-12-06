@@ -1056,6 +1056,57 @@ def self_check() -> int:
     score_all(unused, rules)
     assert_true((not unused[0].scored) and (not unused[0].blocks_publish), "60 米不应计分")
     assert_true((not unused[1].scored) and (not unused[1].blocks_publish), "70 厘米不应计分")
+    separate_modes = [
+        rows_from_mapping(
+            {
+                "hunter": "ZJU130M",
+                "activator": "ZJU130A",
+                "qso_date": "2027-04-01",
+                "time_on": "100000",
+                "band": "20m",
+                "mode": "FM",
+                "campus": "ZG",
+                "kind": "qso",
+            },
+            "synthetic",
+            6,
+            rules,
+        ),
+        rows_from_mapping(
+            {
+                "hunter": "ZJU130M",
+                "activator": "ZJU130A",
+                "qso_date": "2027-04-01",
+                "time_on": "110000",
+                "band": "20m",
+                "mode": "FT8",
+                "campus": "ZG",
+                "kind": "qso",
+            },
+            "synthetic",
+            7,
+            rules,
+        ),
+        rows_from_mapping(
+            {
+                "hunter": "ZJU130M",
+                "activator": "ZJU130A",
+                "qso_date": "2027-04-01",
+                "time_on": "120000",
+                "band": "20m",
+                "mode": "USB",
+                "campus": "ZG",
+                "kind": "qso",
+            },
+            "synthetic",
+            8,
+            rules,
+        ),
+    ]
+    score_all(separate_modes, rules)
+    assert_true(separate_modes[1].mode == "FT8" and separate_modes[1].scored, "FT8 应保留为独立模式并计分")
+    assert_true(separate_modes[2].mode == "SSB" and separate_modes[2].scored, "USB 应合并为 SSB")
+    assert_true(sum(1 for qso in separate_modes if qso.scored) == 3, "FM、FT8、SSB 应各自计 1 分")
     rollcall = next(qso for qso in included if qso.kind == "rollcall" and qso.scored)
     assert_true("尚未最终确认" not in rollcall.score_note, "点名组别已经确认，不应再提示待确认")
     print("自检通过。")

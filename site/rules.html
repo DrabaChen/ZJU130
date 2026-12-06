@@ -28,18 +28,16 @@
       <p class="lede">2027 年是浙江大学 130 周年校庆。协会举办这场通联，希望各地业余无线电爱好者看见浙江大学、了解浙江大学。</p>
     </section>
 
-    <section id="provisional" class="panel provisional">
+    <section id="provisional" class="panel provisional" hidden>
       <h2>实现时暂定、尚未经主办方确认的口径</h2>
-      <ul id="provisional-list">
-        <li>FM、CW、SSB 以外的模式（例如 FT8）若出现在日志中，暂按该模式单独计分。</li>
-      </ul>
+      <ul id="provisional-list"></ul>
     </section>
 
     <section class="panel">
       <h2>时间与方式</h2>
       <p>活动时间为 2027 年 1 月至 2027 年 6 月，预计每月约 5 次，具体安排以实际通知为准。</p>
       <p>活动地点为浙江大学七个校区及其周边合适区域：紫金港、玉泉、西溪、华家池、之江、舟山、海宁。</p>
-      <p>波段包括 2 米、6 米、10 米、15 米、20 米、40 米等。本次活动不在 WARC 频段进行，也不使用 60 米和 70 厘米。模式包括 FM、CW、SSB。USB 与 LSB 都算 SSB，视作同一种模式。</p>
+      <p>波段包括 2 米、6 米、10 米、15 米、20 米、40 米等。本次活动不在 WARC 频段进行，也不使用 60 米和 70 厘米。USB 与 LSB 都算 SSB，视作同一种模式。除此之外，每一种模式单独计分，例如同一波段、同一校区上的 FM 和 FT8 各计 1 分。</p>
       <p>活动本质是一般通联。活动电台在任一校区或周边合适场地呼叫「CQ ZJU130」。其他电台作为应答台报出自己的呼号，双方交换信号报告，并交换活动电台所在校区的校区编号。呼号按完整字符串匹配，不同字符串视为不同呼号。</p>
 
       <h2>校区编号</h2>
@@ -108,6 +106,7 @@
           section.hidden = true;
           return;
         }
+        section.hidden = false;
         list.replaceChildren();
         for (const note of meta.provisional_notes) {
           const item = document.createElement("li");

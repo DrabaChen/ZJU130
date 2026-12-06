@@ -80,7 +80,5 @@
     "enforce": false,
     "calls": []
   },
-  "provisional_notes": [
-    "FM、CW、SSB 以外的模式（例如 FT8）若出现在日志中，暂按该模式单独计分。"
-  ]
+  "provisional_notes": []
 }
