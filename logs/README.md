@@ -52,7 +52,7 @@ qso_date,time_on,activator,hunter,band,freq_mhz,mode,rst_sent,rst_rcvd,campus,ki
 <EOR>
 ```
 
-也可以使用应用字段：`APP_ZJU130_CAMPUS`、`APP_ZJU130_KIND`（`qso` / `rollcall` / `repeater`）、`APP_ZJU130_SESSION`。点名场次还可以写成 `MY_SIG_INFO` = `RC:20270120-1`。备注里写 `校区:ZG` 或 `场次:20270120-1` 同样可以识别。
+也可以使用应用字段：`APP_ZJU130_CAMPUS`、`APP_ZJU130_KIND`（`qso` / `rollcall` / `repeater`）、`APP_ZJU130_SESSION`。点名场次还可以写成 `MY_SIG_INFO` = `RC:20270120-1`。备注里只写校区缩写或校区名也可以，例如 `ZJ`、`紫金港`；写成 `校区:ZG` 同样可以。场次写成 `场次:20270120-1`。N1MM+ 的 DX 日志把这段话放在 Comment，不要放在 Name。
 
 `PROP_MODE` 为 `RPT` 时按中继处理。若同时标明是点名，则按点名计分。
 

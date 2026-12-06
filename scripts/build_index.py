@@ -368,6 +368,11 @@ def apply_common_fields(qso: Qso, raw: dict[str, str], rules: dict) -> None:
         if match:
             qso.campus_raw = match.group(1)
             qso.campus = normalize_campus(match.group(1), lookup)
+        else:
+            bare = normalize_campus(qso.comment, lookup)
+            if bare:
+                qso.campus_raw = qso.comment
+                qso.campus = bare
     if not qso.session_id and qso.comment:
         match = SESSION_IN_TEXT_RE.search(qso.comment)
         if match:
@@ -1259,6 +1264,24 @@ def self_check() -> int:
         set(),
     )
     assert_true(len(bad_issues) == 1, "无法识别的活动电台呼号应拦截发布")
+    bare_campus = rows_from_mapping(
+        {
+            "hunter": "B0TEST",
+            "activator": "BG5CVB",
+            "qso_date": "2027-02-01",
+            "time_on": "083054",
+            "band": "20m",
+            "mode": "CW",
+            "comment": "ZJ",
+            "kind": "qso",
+        },
+        "comment-campus",
+        1,
+        rules,
+    )
+    assert_true(bare_campus.campus == "ZJ", "备注里只写校区缩写时应识别为校区")
+    score_all([bare_campus], rules)
+    assert_true(bare_campus.scored and bare_campus.score_group == "hf", "活动时间内只写校区缩写的通联应计入短波组")
     print("自检通过。")
     return 0
 
