@@ -1,0 +1,85 @@
+{
+  "event": {
+    "id": "ZJU130",
+    "name": "“ZJU130”特别通联活动",
+    "subtitle": "浙江大学 130 周年校庆",
+    "organizer": "",
+    "start_date": "2027-01-01",
+    "end_date": "2027-06-30",
+    "contact_callsign": "BG5CVB",
+    "contact_email": "wingtown@foxmail.com",
+    "notice_channel": "微信公众号「启真CQ」",
+    "cq": "CQ ZJU130",
+    "timezone_note": "时间按日志中的字面时间显示，暂不换算时区。"
+  },
+  "campuses": [
+    {"code": "ZG", "name": "紫金港校区"},
+    {"code": "YQ", "name": "玉泉校区"},
+    {"code": "XX", "name": "西溪校区"},
+    {"code": "HC", "name": "华家池校区"},
+    {"code": "ZJ", "name": "之江校区"},
+    {"code": "ZS", "name": "舟山校区"},
+    {"code": "HN", "name": "海宁校区"}
+  ],
+  "groups": [
+    {
+      "id": "vhf2m",
+      "name": "2米组",
+      "description": "144 MHz 段，主要面向本地及附近地区爱好者。",
+      "bands": ["2m"],
+      "awards": [
+        {"id": "bronze", "name": "铜奖", "points": 2},
+        {"id": "silver", "name": "银奖", "points": 4},
+        {"id": "gold", "name": "金奖", "points": 7}
+      ]
+    },
+    {
+      "id": "hf",
+      "name": "短波组",
+      "description": "50 MHz 段与短波各业余频段，主要面向其他地区爱好者。",
+      "bands": ["160m", "80m", "60m", "40m", "20m", "15m", "10m", "6m"],
+      "awards": [
+        {"id": "bronze", "name": "铜奖", "points": 3},
+        {"id": "silver", "name": "银奖", "points": 7},
+        {"id": "gold", "name": "金奖", "points": 10}
+      ]
+    }
+  ],
+  "excluded_bands": {
+    "12m": "WARC 频段，本次活动不计分",
+    "17m": "WARC 频段，本次活动不计分",
+    "30m": "WARC 频段，本次活动不计分"
+  },
+  "band_from_freq_mhz": [
+    {"band": "160m", "min": 1.8, "max": 2.0},
+    {"band": "80m", "min": 3.5, "max": 4.0},
+    {"band": "60m", "min": 5.0, "max": 5.5},
+    {"band": "40m", "min": 7.0, "max": 7.3},
+    {"band": "30m", "min": 10.1, "max": 10.15},
+    {"band": "20m", "min": 14.0, "max": 14.35},
+    {"band": "17m", "min": 18.068, "max": 18.168},
+    {"band": "15m", "min": 21.0, "max": 21.45},
+    {"band": "12m", "min": 24.89, "max": 24.99},
+    {"band": "10m", "min": 28.0, "max": 29.7},
+    {"band": "6m", "min": 50.0, "max": 54.0},
+    {"band": "2m", "min": 144.0, "max": 148.0},
+    {"band": "70cm", "min": 400.0, "max": 450.0}
+  ],
+  "mode_fold": {
+    "USB": "SSB",
+    "LSB": "SSB",
+    "SSB": "SSB"
+  },
+  "rollcall_group": "vhf2m",
+  "rollcall_group_confirmed": false,
+  "date_window_enforced": true,
+  "activators": {
+    "enforce": false,
+    "calls": []
+  },
+  "provisional_notes": [
+    "呼号按完整字符串区分：BH4ABC 与 BH4ABC/P 视为不同呼号，不同等级呼号也不自动合并。",
+    "60 米暂列入短波组。70 厘米及其他未列入组别的波段会保留记录，但不计分。",
+    "FM、CW、SSB 以外的模式（例如 FT8）若出现在日志中，暂按该模式单独计分。"
+  ]
+}

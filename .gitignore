@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+
+# 由 scripts/build_index.py 生成，正式数据在 GitHub Actions 里构建
+build/
+site/data/*
+!site/data/.gitkeep
