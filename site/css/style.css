@@ -23,14 +23,19 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  /* 中文页只用系统里的简体中文字体。游ゴシック、Meiryo 含汉字，放在雅黑前面时中文会混用日文字形。 */
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   color: var(--ink);
   background: var(--paper);
   line-height: 1.6;
 }
 
-html[lang="ja"] body {
-  font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
+html:lang(en) body {
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+
+html:lang(ja) body {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Meiryo", sans-serif;
 }
 
 a { color: var(--blue); }
