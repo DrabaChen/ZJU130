@@ -23,10 +23,14 @@
 
 body {
   margin: 0;
-  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans", "Yu Gothic", "Microsoft YaHei", "Meiryo", sans-serif;
+  font-family: system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
   line-height: 1.6;
+}
+
+html[lang="ja"] body {
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, system-ui, sans-serif;
 }
 
 a { color: var(--blue); }
