@@ -5,7 +5,6 @@ const stats = document.querySelector("#stats");
 const form = document.querySelector("#search-form");
 const input = document.querySelector("#call");
 const submitButton = document.querySelector("#submit");
-const exampleButton = document.querySelector("#example-call");
 const i18n = window.ZJU130;
 
 let meta = null;
@@ -237,7 +236,6 @@ async function loadMeta() {
   }
   renderStats();
   renderNotice();
-  if (meta && meta.dataset === "examples" && exampleButton) exampleButton.hidden = false;
 }
 
 async function searchCall(raw) {
@@ -267,13 +265,6 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   searchCall(input.value);
 });
-
-if (exampleButton) {
-  exampleButton.addEventListener("click", () => {
-    input.value = "ZJU130T";
-    searchCall(input.value);
-  });
-}
 
 document.addEventListener("zju130-lang", () => {
   renderStats();

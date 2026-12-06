@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.stationsTitle">活动电台 · ZJU130</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">130</span>
+      <span class="brand-text">
+        <strong data-i18n="brand.title">ZJU130 特别通联</strong>
+        <small data-i18n="brand.sub">浙江大学 130 周年校庆</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <nav>
+        <a href="./index.html" data-i18n="nav.lookup">查询</a>
+        <a href="./stations.html" data-i18n="nav.stations" aria-current="page">活动电台</a>
+        <a href="./rules.html" data-i18n="nav.rules">活动规则</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="语言">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 data-i18n="stations.title">活动电台一览</h1>
+      <p class="lede" data-i18n="stations.lede">这里列出本次活动的活动电台。名单由主办方单独公布，不从通联日志中提取。</p>
+    </section>
+
+    <section class="panel">
+      <p id="station-status" class="stats" data-i18n="stations.loading">正在读取活动电台名单……</p>
+      <div id="station-grid" class="station-grid"></div>
+      <p id="station-empty" class="message" data-i18n="stations.empty" hidden>活动电台名单尚未公布。</p>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer">
+    <p class="back-row"><a class="back-link" href="./index.html"><span aria-hidden="true">←</span><span data-i18n="footer.back">返回查询</span></a></p>
+  </footer>
+  <script src="./js/i18n.js"></script>
+  <script>
+    const status = document.querySelector("#station-status");
+    const grid = document.querySelector("#station-grid");
+    const empty = document.querySelector("#station-empty");
+    let stations = null;
+
+    function renderStations() {
+      const t = window.ZJU130.t;
+      grid.replaceChildren();
+      if (!stations) {
+        status.hidden = false;
+        status.textContent = t("stations.loading");
+        empty.hidden = true;
+        return;
+      }
+      if (!stations.length) {
+        status.hidden = true;
+        empty.hidden = false;
+        return;
+      }
+      status.hidden = false;
+      status.textContent = t("stations.count", { n: stations.length });
+      empty.hidden = true;
+      for (const station of stations) {
+        const card = document.createElement("article");
+        card.className = "station-card";
+        const call = document.createElement("p");
+        call.className = "station-call";
+        call.textContent = station.call;
+        card.append(call);
+        if (station.note) {
+          const note = document.createElement("p");
+          note.className = "station-note";
+          note.textContent = station.note;
+          card.append(note);
+        }
+        grid.append(card);
+      }
+    }
+
+    document.addEventListener("zju130-lang", renderStations);
+
+    fetch("./data/activators.json", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error("missing");
+        return response.json();
+      })
+      .then((data) => {
+        stations = Array.isArray(data.stations) ? data.stations : [];
+        renderStations();
+      })
+      .catch(() => {
+        stations = [];
+        renderStations();
+      });
+  </script>
+</body>
+</html>

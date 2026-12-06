@@ -20,6 +20,7 @@
     <div class="header-actions">
       <nav>
         <a href="./index.html" data-i18n="nav.lookup" aria-current="page">查询</a>
+        <a href="./stations.html" data-i18n="nav.stations">活动电台</a>
         <a href="./rules.html" data-i18n="nav.rules">活动规则</a>
       </nav>
       <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="语言">
@@ -39,9 +40,8 @@
     <section class="panel">
       <form id="search-form" class="search-form" role="search">
         <label for="call" data-i18n="search.label">呼号</label>
-        <input id="call" name="call" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" data-i18n-placeholder="search.placeholder" placeholder="例如 BG5CVB" required>
+        <input id="call" name="call" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" data-i18n-placeholder="search.placeholder" placeholder="在此输入您的呼号……" required>
         <button id="submit" type="submit" data-i18n="search.submit">查询</button>
-        <button id="example-call" class="ghost" type="button" data-i18n="search.sample" hidden>查看示例 ZJU130T</button>
       </form>
       <p id="stats" class="stats" data-i18n="stats.loading">正在读取已发布的日志……</p>
     </section>

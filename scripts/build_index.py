@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """把 logs/ 中的通联日志编译成静态查询页使用的 JSON。
 
-只使用 Python 标准库。正式发布读 logs/ 根目录；logs/examples/ 仅供
---examples 与 --self-check 使用。
+只使用 Python 标准库。正式发布读 logs/ 根目录和 activators/roster.csv；
+logs/examples/ 与 activators/examples/ 仅供 --examples 与 --self-check 使用。
+活动电台一览只来自名册，不从日志呼号里提取。
 """
 
 from __future__ import annotations
@@ -22,6 +23,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "rules" / "scoring.json"
 LOG_DIR = ROOT / "logs"
 EXAMPLE_DIR = LOG_DIR / "examples"
+ACTIVATOR_DIR = ROOT / "activators"
+ACTIVATOR_ROSTER = ACTIVATOR_DIR / "roster.csv"
+ACTIVATOR_EXAMPLE = ACTIVATOR_DIR / "examples" / "roster.csv"
 SITE_DATA = ROOT / "site" / "data"
 REPORT_PATH = ROOT / "build" / "import-report.json"
 
@@ -907,9 +911,111 @@ def log_paths(include_examples: bool) -> list[Path]:
     return sorted(paths, key=lambda path: path.name)
 
 
+ROSTER_CALL_ALIASES = {
+    "call": "call",
+    "activator": "call",
+    "station_callsign": "call",
+    "呼号": "call",
+    "活动电台": "call",
+}
+ROSTER_NOTE_ALIASES = {
+    "note": "note",
+    "comment": "note",
+    "备注": "note",
+    "说明": "note",
+}
+
+
+def roster_field(name: str | None) -> str:
+    if not name:
+        return ""
+    text = to_halfwidth(name).strip()
+    return ROSTER_CALL_ALIASES.get(text.lower()) or ROSTER_CALL_ALIASES.get(text) or ROSTER_NOTE_ALIASES.get(text.lower()) or ROSTER_NOTE_ALIASES.get(text) or ""
+
+
+def read_roster(path: Path) -> tuple[list[dict], str | None]:
+    """读取一份活动电台名册。文件不存在时视为空名单。"""
+    if not path.exists():
+        return [], None
+    try:
+        text = path.read_text(encoding="utf-8-sig")
+    except OSError as exc:
+        return [], f"无法读取活动电台名册：{exc}"
+    if not text.strip():
+        return [], None
+    try:
+        rows = list(csv.DictReader(text.splitlines()))
+    except csv.Error as exc:
+        return [], f"活动电台名册无法解析：{exc}"
+    if not rows and "call" not in text.lower() and "呼号" not in text and "活动电台" not in text:
+        return [], "活动电台名册缺少呼号列"
+    if rows:
+        fields = [roster_field(name or "") for name in (rows[0].keys())]
+        if "call" not in fields:
+            return [], "活动电台名册缺少呼号列"
+    stations: list[dict] = []
+    for index, row in enumerate(rows, start=2):
+        mapped = {roster_field(key or ""): (value or "") for key, value in row.items()}
+        call = normalize_call(mapped.get("call", ""))
+        note = to_halfwidth(mapped.get("note", "")).strip()
+        if not call and not note:
+            continue
+        stations.append({"line": index, "call": call, "note": note, "file": path.name})
+    return stations, None
+
+
+def accept_roster_rows(rows: list[dict], seen: set[str]) -> tuple[list[dict], list[dict]]:
+    accepted: list[dict] = []
+    blocking: list[dict] = []
+    for row in rows:
+        call = row["call"]
+        if not call or not CALL_RE.fullmatch(call):
+            blocking.append({
+                "file": row["file"],
+                "index": row["line"],
+                "call": call,
+                "reason": "活动电台呼号无法识别",
+            })
+            continue
+        if call in seen:
+            continue
+        seen.add(call)
+        accepted.append({"call": call, "note": row["note"]})
+    return accepted, blocking
+
+
+def collect_stations(include_examples: bool) -> tuple[list[dict], list[dict]]:
+    paths = [ACTIVATOR_ROSTER]
+    if include_examples and ACTIVATOR_EXAMPLE.exists():
+        paths.append(ACTIVATOR_EXAMPLE)
+    accepted: list[dict] = []
+    seen: set[str] = set()
+    blocking: list[dict] = []
+    for path in paths:
+        rows, error = read_roster(path)
+        if error:
+            blocking.append({"file": path.name, "index": 0, "call": "", "reason": error})
+            continue
+        got, row_issues = accept_roster_rows(rows, seen)
+        accepted.extend(got)
+        blocking.extend(row_issues)
+    accepted.sort(key=lambda item: item["call"])
+    return accepted, blocking
+
+
+def write_activators(stations: list[dict]) -> None:
+    SITE_DATA.mkdir(parents=True, exist_ok=True)
+    payload = {"stations": stations}
+    (SITE_DATA / "activators.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def print_summary(report: dict) -> None:
     print(
         f"收录 {report['qso_count']} 条通联，{report['hunter_count']} 个呼号；"
+        f"活动电台 {report.get('station_count', 0)} 个；"
         f"合并重复 {report['duplicates_merged']} 条；"
         f"跳过 {len(report['skipped'])} 条；"
         f"需处理 {len(report['blocking'])} 条。"
@@ -929,13 +1035,17 @@ def build(include_examples: bool, strict: bool) -> int:
     score_all(qsos, rules)
     dataset = "examples" if include_examples else "official"
     meta = write_site(qsos, rules, dataset)
+    stations, station_issues = collect_stations(include_examples)
+    write_activators(stations)
     issues = collect_issues(qsos, files)
+    issues["blocking"].extend(station_issues)
     report = {
         "dataset": dataset,
         "files": files,
         "duplicates_merged": merged,
         "qso_count": meta["qso_count"],
         "hunter_count": meta["hunter_count"],
+        "station_count": len(stations),
         **issues,
     }
     write_report(report)
@@ -1137,6 +1247,18 @@ def self_check() -> int:
     assert_true(sum(1 for qso in separate_modes if qso.scored) == 3, "FM、FT8、SSB 应各自计 1 分")
     rollcall = next(qso for qso in included if qso.kind == "rollcall" and qso.scored)
     assert_true("尚未最终确认" not in rollcall.score_note, "点名组别已经确认，不应再提示待确认")
+    preview, preview_error = read_roster(ACTIVATOR_EXAMPLE)
+    assert_true(preview_error is None, preview_error or "示例活动电台名册无法读取")
+    assert_true([row["call"] for row in preview] == ["ZJU130A", "ZJU130B"], "示例活动电台名册应有两个呼号")
+    listed, listed_issues = collect_stations(True)
+    assert_true(not listed_issues, "示例活动电台名册不应拦截发布")
+    listed_calls = {item["call"] for item in listed}
+    assert_true("ZJU130B" in listed_calls, "活动电台一览应包含名册中的呼号，而不是只看日志")
+    _, bad_issues = accept_roster_rows(
+        [{"line": 2, "call": "不是呼号", "note": "", "file": "roster.csv"}],
+        set(),
+    )
+    assert_true(len(bad_issues) == 1, "无法识别的活动电台呼号应拦截发布")
     print("自检通过。")
     return 0
 

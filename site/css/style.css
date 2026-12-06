@@ -119,6 +119,12 @@ a { color: var(--blue); }
 }
 
 .search-form input:focus { outline: 3px solid rgba(0, 61, 165, 0.25); border-color: var(--blue); }
+.search-form input::placeholder {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1rem;
+  color: #8a97a6;
+}
 
 .search-form button {
   height: 52px;
@@ -195,6 +201,54 @@ td .detail { display: block; margin-top: 4px; color: var(--muted); font-size: 0.
 .provisional { background: var(--warn-bg); border-color: #f0ddb4; }
 
 .site-footer { padding: 12px 0 40px; color: var(--muted); font-size: 0.92rem; }
+
+.back-row { margin: 8px 0 0; }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--blue);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.back-link:hover { border-color: var(--blue); background: #eef3fb; }
+
+.station-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+.station-card {
+  margin: 0;
+  padding: 22px 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f4f7fc 0%, var(--card) 42%);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+.station-card::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 99px;
+  background: var(--blue);
+}
+.station-call {
+  margin: 0;
+  color: var(--blue-dark);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.station-note { margin: 8px 0 0; color: var(--muted); font-size: 0.92rem; }
 
 @media (max-width: 720px) {
   .site-header { padding: 16px; align-items: flex-start; flex-direction: column; }
