@@ -154,6 +154,8 @@ class Qso:
     scored: bool = False
     score_group: str = ""
     score_note: str = ""
+    score_code: str = ""
+    score_args: dict = field(default_factory=dict)
     blocks_publish: bool = False
     warnings: list[str] = field(default_factory=list)
 
@@ -583,14 +585,18 @@ def classify(qso: Qso, rules: dict, seen: dict[str, set[tuple]]) -> None:
     qso.scored = False
     qso.score_group = ""
     qso.score_note = ""
+    qso.score_code = ""
+    qso.score_args = {}
     qso.blocks_publish = False
     groups = group_by_id(rules)
     if not qso.activator:
         qso.score_note = "缺少活动电台呼号，未计分"
+        qso.score_code = "missing_activator"
         qso.blocks_publish = True
         return
     if not activator_allowed(qso, rules):
         qso.score_note = "活动电台不在名册中，未计分"
+        qso.score_code = "activator_not_listed"
         qso.blocks_publish = True
         return
     if rules.get("date_window_enforced", True):
@@ -598,14 +604,18 @@ def classify(qso: Qso, rules: dict, seen: dict[str, set[tuple]]) -> None:
         end = rules["event"]["end_date"]
         if qso.date < start or qso.date > end:
             qso.score_note = f"不在活动时间（{start} 至 {end}），未计分"
+            qso.score_code = "outside_window"
+            qso.score_args = {"start": start, "end": end}
             return
     if qso.kind == "repeater":
         qso.score_note = "中继通联不计分"
+        qso.score_code = "repeater"
         return
 
     if qso.kind == "rollcall":
         if not qso.session_id:
             qso.score_note = "点名缺少场次编号，未计分"
+            qso.score_code = "rollcall_missing_session"
             qso.blocks_publish = True
             return
         group_id = rules["rollcall_group"]
@@ -613,53 +623,65 @@ def classify(qso: Qso, rules: dict, seen: dict[str, set[tuple]]) -> None:
         key = ("rollcall", qso.session_id)
         if key in seen[group_id]:
             qso.score_note = "该场点名已经计过分"
+            qso.score_code = "rollcall_duplicate"
             qso.score_group = group_id
             return
         seen[group_id].add(key)
         qso.scored = True
         qso.score_group = group_id
         qso.score_note = f"计入{group_name}"
+        qso.score_code = "scored"
         if not rules.get("rollcall_group_confirmed", False):
             qso.score_note += "（点名所属组别尚未最终确认）"
+            qso.score_code = "scored_unconfirmed"
         return
 
     if qso.kind != "qso":
         qso.score_note = "类型无法识别，未计分"
+        qso.score_code = "bad_kind"
         qso.blocks_publish = True
         return
     if not qso.band:
         qso.score_note = "无法识别波段或频率，未计分"
+        qso.score_code = "missing_band"
         qso.blocks_publish = True
         return
     if qso.band in rules["excluded_bands"]:
         qso.score_note = rules["excluded_bands"][qso.band]
+        qso.score_code = "excluded_warc" if "WARC" in qso.score_note else "excluded_unused"
         return
     group_id = band_group(qso.band, rules)
     if not group_id:
         qso.score_note = "该波段本次活动不计分"
+        qso.score_code = "unscored_band"
         return
     if not qso.mode:
         qso.score_note = "缺少模式，未计分"
+        qso.score_code = "missing_mode"
         qso.blocks_publish = True
         return
     if not qso.campus_raw:
         qso.score_note = "缺少校区编号，未计分"
+        qso.score_code = "missing_campus"
         qso.blocks_publish = True
         return
     if not qso.campus:
         qso.score_note = "校区编号无法识别，未计分"
+        qso.score_code = "bad_campus"
         qso.blocks_publish = True
         return
     group_name = groups[group_id]["name"]
     key = (qso.band, qso.mode, qso.campus)
     if key in seen[group_id]:
         qso.score_note = "该波段、模式与校区的组合已经计过分"
+        qso.score_code = "duplicate_combo"
         qso.score_group = group_id
         return
     seen[group_id].add(key)
     qso.scored = True
     qso.score_group = group_id
     qso.score_note = f"计入{group_name}"
+    qso.score_code = "scored"
 
 
 def score_all(qsos: list[Qso], rules: dict) -> None:
@@ -713,10 +735,10 @@ def award_view(points: int, group: dict) -> dict:
     }
 
 
-def credit_label(qso: Qso, rules: dict) -> str:
+def credit_record(qso: Qso) -> dict:
     if qso.kind == "rollcall":
-        return f"点名 {qso.session_id}"
-    return f"{qso.band} · {qso.mode} · {campus_name(qso.campus, rules)} {qso.campus}"
+        return {"kind": "rollcall", "session_id": qso.session_id}
+    return {"kind": "qso", "band": qso.band, "mode": qso.mode, "campus": qso.campus}
 
 
 def hunter_payload(call: str, qsos: list[Qso], rules: dict) -> dict:
@@ -736,7 +758,7 @@ def hunter_payload(call: str, qsos: list[Qso], rules: dict) -> dict:
                 "id": group["id"],
                 "name": group["name"],
                 "description": group["description"],
-                "credits": [credit_label(qso, rules) for qso in credits],
+                "credits": [credit_record(qso) for qso in credits],
                 "campuses": campuses,
             }
         )
@@ -767,8 +789,14 @@ def hunter_payload(call: str, qsos: list[Qso], rules: dict) -> dict:
                 "mode": qso.mode,
                 "rst_sent": qso.rst_sent,
                 "rst_rcvd": qso.rst_rcvd,
+                "kind": qso.kind,
+                "campus": qso.campus,
+                "session_id": qso.session_id,
                 "place": place(qso),
                 "scored": qso.scored,
+                "score_group": qso.score_group,
+                "score_code": qso.score_code,
+                "score_args": qso.score_args,
                 "score_note": qso.score_note,
                 "comment": qso.comment,
                 "source_file": qso.source_file,
@@ -1104,7 +1132,7 @@ def self_check() -> int:
         ),
     ]
     score_all(separate_modes, rules)
-    assert_true(separate_modes[1].mode == "FT8" and separate_modes[1].scored, "FT8 应保留为独立模式并计分")
+    assert_true(separate_modes[1].mode == "FT8" and separate_modes[1].scored and separate_modes[1].score_code == "scored", "FT8 应保留为独立模式并计分")
     assert_true(separate_modes[2].mode == "SSB" and separate_modes[2].scored, "USB 应合并为 SSB")
     assert_true(sum(1 for qso in separate_modes if qso.scored) == 3, "FM、FT8、SSB 应各自计 1 分")
     rollcall = next(qso for qso in included if qso.kind == "rollcall" and qso.scored)

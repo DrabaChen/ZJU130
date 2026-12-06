@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZJU130 特别通联查询</title>
-  <meta name="description" content="查询 ZJU130 特别通联活动中的呼号、通联记录和奖项进度。">
+  <title data-i18n="meta.title">ZJU130 特别通联查询</title>
+  <meta name="description" data-i18n="meta.description" content="查询 ZJU130 特别通联活动中的呼号、通联记录和奖项进度。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -13,44 +13,52 @@
     <a class="brand" href="./index.html">
       <span class="brand-mark">130</span>
       <span class="brand-text">
-        <strong>ZJU130 特别通联</strong>
-        <small>浙江大学 130 周年校庆</small>
+        <strong data-i18n="brand.title">ZJU130 特别通联</strong>
+        <small data-i18n="brand.sub">浙江大学 130 周年校庆</small>
       </span>
     </a>
-    <nav>
-      <a href="./index.html" aria-current="page">查询</a>
-      <a href="./rules.html">活动规则</a>
-    </nav>
+    <div class="header-actions">
+      <nav>
+        <a href="./index.html" data-i18n="nav.lookup" aria-current="page">查询</a>
+        <a href="./rules.html" data-i18n="nav.rules">活动规则</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="语言">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <h1>查询通联与奖项进度</h1>
-      <p class="lede">2027 年 1 月至 6 月，活动电台在浙江大学各校区发出 CQ ZJU130。输入自己的呼号，即可查看通联记录和分组积分。无需注册或登录。</p>
+      <h1 data-i18n="hero.title">查询通联与奖项进度</h1>
+      <p class="lede" data-i18n="hero.lede">2027 年 1 月至 6 月，活动电台在浙江大学各校区发出 CQ ZJU130。输入自己的呼号，即可查看通联记录和分组积分。无需注册或登录。</p>
     </section>
 
     <section class="panel">
       <form id="search-form" class="search-form" role="search">
-        <label for="call">呼号</label>
-        <input id="call" name="call" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="例如 BG5CVB" required>
-        <button id="submit" type="submit">查询</button>
-        <button id="example-call" class="ghost" type="button" hidden>查看示例 ZJU130T</button>
+        <label for="call" data-i18n="search.label">呼号</label>
+        <input id="call" name="call" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" data-i18n-placeholder="search.placeholder" placeholder="例如 BG5CVB" required>
+        <button id="submit" type="submit" data-i18n="search.submit">查询</button>
+        <button id="example-call" class="ghost" type="button" data-i18n="search.sample" hidden>查看示例 ZJU130T</button>
       </form>
-      <p id="stats" class="stats">正在读取已发布的日志……</p>
+      <p id="stats" class="stats" data-i18n="stats.loading">正在读取已发布的日志……</p>
     </section>
 
     <aside id="notice" class="notice" hidden>
-      <strong>这些计分口径还等主办方确认</strong>
+      <strong data-i18n="notice.title">这些计分口径还等主办方确认</strong>
       <ul id="notice-list"></ul>
-      <p>确认后的规则见<a href="./rules.html">活动规则</a>。积分以本站已发布日志为准。</p>
+      <p><span data-i18n="notice.lead">确认后的规则见</span><a href="./rules.html" data-i18n="nav.rules">活动规则</a><span data-i18n="notice.tail">。积分以本站已发布日志为准。</span></p>
     </aside>
 
     <section id="result" class="panel" hidden></section>
   </main>
 
   <footer class="wrap site-footer">
-    <p>积分以本站已发布日志为准。对记录有疑问，请联系当次活动电台操作员。活动通知见微信公众号「启真CQ」。</p>
+    <p data-i18n="footer.text">积分以本站已发布日志为准。对记录有疑问，请联系当次活动电台操作员。活动通知见微信公众号「启真CQ」。</p>
   </footer>
+  <script src="./js/i18n.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

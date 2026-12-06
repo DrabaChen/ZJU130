@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>活动规则 · ZJU130</title>
+  <title data-i18n="meta.rulesTitle">活动规则 · ZJU130</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
 </head>
@@ -12,87 +12,117 @@
     <a class="brand" href="./index.html">
       <span class="brand-mark">130</span>
       <span class="brand-text">
-        <strong>ZJU130 特别通联</strong>
-        <small>浙江大学 130 周年校庆</small>
+        <strong data-i18n="brand.title">ZJU130 特别通联</strong>
+        <small data-i18n="brand.sub">浙江大学 130 周年校庆</small>
       </span>
     </a>
-    <nav>
-      <a href="./index.html">查询</a>
-      <a href="./rules.html" aria-current="page">活动规则</a>
-    </nav>
+    <div class="header-actions">
+      <nav>
+        <a href="./index.html" data-i18n="nav.lookup">查询</a>
+        <a href="./rules.html" data-i18n="nav.rules" aria-current="page">活动规则</a>
+      </nav>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="语言">
+        <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        <button type="button" data-set-lang="ja" aria-pressed="false">日本語</button>
+      </div>
+    </div>
   </header>
 
   <main class="wrap rules">
     <section class="hero">
-      <h1>“ZJU130”特别通联活动</h1>
-      <p class="lede">2027 年是浙江大学 130 周年校庆。协会举办这场通联，希望各地业余无线电爱好者看见浙江大学、了解浙江大学。</p>
+      <h1 data-i18n="rules.title">“ZJU130”特别通联活动</h1>
+      <p class="lede" data-i18n="rules.lede">2027 年是浙江大学 130 周年校庆。协会举办这场通联，希望各地业余无线电爱好者看见浙江大学、了解浙江大学。</p>
     </section>
 
     <section id="provisional" class="panel provisional" hidden>
-      <h2>实现时暂定、尚未经主办方确认的口径</h2>
+      <h2 data-i18n="rules.provisionalTitle">实现时暂定、尚未经主办方确认的口径</h2>
       <ul id="provisional-list"></ul>
     </section>
 
     <section class="panel">
-      <h2>时间与方式</h2>
-      <p>活动时间为 2027 年 1 月至 2027 年 6 月，预计每月约 5 次，具体安排以实际通知为准。</p>
-      <p>活动地点为浙江大学七个校区及其周边合适区域：紫金港、玉泉、西溪、华家池、之江、舟山、海宁。</p>
-      <p>波段包括 2 米、6 米、10 米、15 米、20 米、40 米等。本次活动不在 WARC 频段进行，也不使用 60 米和 70 厘米。USB 与 LSB 都算 SSB，视作同一种模式。除此之外，每一种模式单独计分，例如同一波段、同一校区上的 FM 和 FT8 各计 1 分。</p>
-      <p>活动本质是一般通联。活动电台在任一校区或周边合适场地呼叫「CQ ZJU130」。其他电台作为应答台报出自己的呼号，双方交换信号报告，并交换活动电台所在校区的校区编号。呼号按完整字符串匹配，不同字符串视为不同呼号。</p>
+      <h2 data-i18n="rules.h.when">时间与方式</h2>
+      <p data-i18n="rules.when">活动时间为 2027 年 1 月至 2027 年 6 月，预计每月约 5 次，具体安排以实际通知为准。</p>
+      <p data-i18n="rules.where">活动地点为浙江大学七个校区及其周边合适区域：紫金港、玉泉、西溪、华家池、之江、舟山、海宁。</p>
+      <p data-i18n="rules.bands">波段包括 2 米、6 米、10 米、15 米、20 米、40 米等。本次活动不在 WARC 频段进行，也不使用 60 米和 70 厘米。USB 与 LSB 都算 SSB，视作同一种模式。除此之外，每一种模式单独计分，例如同一波段、同一校区上的 FM 和 FT8 各计 1 分。</p>
+      <p data-i18n="rules.how">活动本质是一般通联。活动电台在任一校区或周边合适场地呼叫「CQ ZJU130」。其他电台作为应答台报出自己的呼号，双方交换信号报告，并交换活动电台所在校区的校区编号。呼号按完整字符串匹配，不同字符串视为不同呼号。</p>
 
-      <h2>校区编号</h2>
+      <h2 data-i18n="rules.h.campus">校区编号</h2>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>校区</th><th>编号</th></tr></thead>
+          <thead>
+            <tr>
+              <th data-i18n="rules.th.campus">校区</th>
+              <th data-i18n="rules.th.code">编号</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>紫金港校区</td><td>ZG</td></tr>
-            <tr><td>玉泉校区</td><td>YQ</td></tr>
-            <tr><td>西溪校区</td><td>XX</td></tr>
-            <tr><td>华家池校区</td><td>HC</td></tr>
-            <tr><td>之江校区</td><td>ZJ</td></tr>
-            <tr><td>舟山校区</td><td>ZS</td></tr>
-            <tr><td>海宁校区</td><td>HN</td></tr>
+            <tr><td data-i18n="campus.ZG">紫金港校区</td><td>ZG</td></tr>
+            <tr><td data-i18n="campus.YQ">玉泉校区</td><td>YQ</td></tr>
+            <tr><td data-i18n="campus.XX">西溪校区</td><td>XX</td></tr>
+            <tr><td data-i18n="campus.HC">华家池校区</td><td>HC</td></tr>
+            <tr><td data-i18n="campus.ZJ">之江校区</td><td>ZJ</td></tr>
+            <tr><td data-i18n="campus.ZS">舟山校区</td><td>ZS</td></tr>
+            <tr><td data-i18n="campus.HN">海宁校区</td><td>HN</td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2>积分</h2>
-      <p>积分按波段分成两组，两组分开计算奖项。</p>
+      <h2 data-i18n="rules.h.score">积分</h2>
+      <p data-i18n="rules.scoreIntro">积分按波段分成两组，两组分开计算奖项。</p>
       <ul>
-        <li>2 米组：144 MHz 段，主要面向本地及附近地区爱好者。</li>
-        <li>短波组：50 MHz 段和短波业余频段，不含 60 米。主要面向其他地区爱好者。6 米计入这一组。</li>
+        <li data-i18n="rules.group2m">2 米组：144 MHz 段，主要面向本地及附近地区爱好者。</li>
+        <li data-i18n="rules.groupHf">短波组：50 MHz 段和短波业余频段，不含 60 米。主要面向其他地区爱好者。6 米计入这一组。</li>
       </ul>
-      <p>每组内，每个「波段 / 模式 / 校区编号」组合记 1 分。活动期间，同一组合不重复计分。查询页仍会列出每次通联。</p>
-      <p>中继台通联不计分。浙大专场点名除外：点名计入 2 米组，不交换校区编号，参与的爱好者每场记 1 分，不同场次可以累计。</p>
+      <p data-i18n="rules.combo">每组内，每个「波段 / 模式 / 校区编号」组合记 1 分。活动期间，同一组合不重复计分。查询页仍会列出每次通联。</p>
+      <p data-i18n="rules.repeater">中继台通联不计分。浙大专场点名除外：点名计入 2 米组，不交换校区编号，参与的爱好者每场记 1 分，不同场次可以累计。</p>
 
-      <h2>奖项</h2>
-      <p>每人每个组别只对应一个最高等级。奖状下载预计在活动结束后开放，当前网站只查询进度。</p>
+      <h2 data-i18n="rules.h.award">奖项</h2>
+      <p data-i18n="rules.awardIntro">每人每个组别只对应一个最高等级。奖状下载预计在活动结束后开放，当前网站只查询进度。</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>组别</th><th>铜奖</th><th>银奖</th><th>金奖</th></tr></thead>
+          <thead>
+            <tr>
+              <th data-i18n="rules.th.group">组别</th>
+              <th data-i18n="rules.th.bronze">铜奖</th>
+              <th data-i18n="rules.th.silver">银奖</th>
+              <th data-i18n="rules.th.gold">金奖</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>2 米组</td><td>2 分</td><td>4 分</td><td>7 分</td></tr>
-            <tr><td>短波组</td><td>3 分</td><td>7 分</td><td>10 分</td></tr>
+            <tr>
+              <td data-i18n="group.vhf2m">2米组</td>
+              <td data-i18n="rules.n2">2 分</td>
+              <td data-i18n="rules.n4">4 分</td>
+              <td data-i18n="rules.n7">7 分</td>
+            </tr>
+            <tr>
+              <td data-i18n="group.hf">短波组</td>
+              <td data-i18n="rules.n3">3 分</td>
+              <td data-i18n="rules.n7">7 分</td>
+              <td data-i18n="rules.n10">10 分</td>
+            </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>日志、QSL 与奖状</h2>
-      <p>活动电台结束一次通联后，日志会尽快上传到本站。积分以本站记录的日志为准。对日志有疑问，请联系当次活动电台操作员。</p>
-      <p>每个活动电台操作员对自己操作的通联负责 QSL，QSL 方式以对应操作员为准。本站不办理 QSL。</p>
-      <p>奖状预计在活动结束后提供免费下载，每人每组只发最高等级，默认只有电子版。</p>
+      <h2 data-i18n="rules.h.log">日志、QSL 与奖状</h2>
+      <p data-i18n="rules.log">活动电台结束一次通联后，日志会尽快上传到本站。积分以本站记录的日志为准。对日志有疑问，请联系当次活动电台操作员。</p>
+      <p data-i18n="rules.qsl">每个活动电台操作员对自己操作的通联负责 QSL，QSL 方式以对应操作员为准。本站不办理 QSL。</p>
+      <p data-i18n="rules.certificate">奖状预计在活动结束后提供免费下载，每人每组只发最高等级，默认只有电子版。</p>
 
-      <h2>成为活动电台</h2>
-      <p>活动开始前和活动期间都可以申请。请联系 BG5CVB，邮箱 <a href="mailto:wingtown@foxmail.com">wingtown@foxmail.com</a>。</p>
+      <h2 data-i18n="rules.h.become">成为活动电台</h2>
+      <p><span data-i18n="rules.become">活动开始前和活动期间都可以申请。请联系 BG5CVB，邮箱</span> <a href="mailto:wingtown@foxmail.com">wingtown@foxmail.com</a></p>
 
-      <h2>活动通知</h2>
-      <p>通联计划等通知发布在微信公众号「启真CQ」，允许转载。</p>
+      <h2 data-i18n="rules.h.notice">活动通知</h2>
+      <p data-i18n="rules.notice">通联计划等通知发布在微信公众号「启真CQ」，允许转载。</p>
     </section>
   </main>
 
   <footer class="wrap site-footer">
-    <p><a href="./index.html">返回查询</a></p>
+    <p><a href="./index.html" data-i18n="footer.back">返回查询</a></p>
   </footer>
+  <script src="./js/i18n.js"></script>
   <script>
     fetch("./data/meta.json", { cache: "no-store" })
       .then((response) => {
